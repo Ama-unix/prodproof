@@ -10,7 +10,7 @@ prodproof scans a repository folder and produces an evidence-based report: every
 - an **agent skill** (`skills/prodproof/SKILL.md`) for Claude Code and other Agent Skills compatible tools,
 - a **GitHub composite Action** (`action.yml`).
 
-> Status: 0.1.0, unreleased. The package is not published to npm yet and the repository is private. License: to be chosen by the owner before the first public release (MIT or Apache-2.0 proposed).
+> Status: 0.1.0, unreleased. The package is not published to npm yet and the repository is private. License: MIT.
 
 ## The problem
 
@@ -261,4 +261,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for adding a check and for the release an
 
 ## License
 
-License: to be chosen by the owner before the first public release (MIT or Apache-2.0 proposed). Until then, no license is granted.
+[MIT](LICENSE) © 2026 Amine Medjber.
