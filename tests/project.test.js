@@ -84,8 +84,6 @@ test('CI workflow: top-level read-only permissions, Node 20/22/24 on ubuntu and 
   for (const m of ci.matchAll(/^\s*-?\s*uses:\s*(\S+)/gm)) {
     const ref = m[1];
     if (ref.startsWith('./')) continue;
-    const pinned = /@[0-9a-f]{40}$/.test(ref);
-    const before = ci.slice(0, m.index).split('\n').slice(-2).join('\n');
-    assert.ok(pinned || /TODO\(release\): pin/.test(before), `${ref} must be SHA-pinned or carry a TODO`);
+    assert.match(ref, /@[0-9a-f]{40}$/, `${ref} must be pinned to a full commit SHA`);
   }
 });
