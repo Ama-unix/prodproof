@@ -72,3 +72,10 @@ test('entropy helper', () => {
   assert.ok(shannonEntropy(s.generic) > 4);
   assert.equal(looksLikeGenericSecret('api_key', 'example-value-12345678'), false);
 });
+
+test('generic detectors stay linear on long identifier-like blobs (no catastrophic backtracking)', () => {
+  const blob = 'Ab3'.repeat(350000); // about 1 MB, the per-file content limit
+  const started = Date.now();
+  scanSecrets(blob, { envStyle: true });
+  assert.ok(Date.now() - started < 3000, `took ${Date.now() - started} ms`);
+});

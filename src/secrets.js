@@ -47,13 +47,13 @@ const KEYWORDS = String.raw`(?:api[_-]?key|apikey|secret|token|passw(?:or)?d|pwd
 
 /** `name = "value"`, `name: 'value'`, `"name": "value"` in any text file. */
 const GENERIC_ASSIGNMENT = new RegExp(
-  String.raw`([A-Za-z0-9_.-]*${KEYWORDS}[A-Za-z0-9_.-]*)["']?[ \t]*(?::=|=>|:|=)[ \t]*(["'\x60])([^"'\x60\s]{16,256})\2`,
+  String.raw`([A-Za-z0-9_.-]{0,64}${KEYWORDS}[A-Za-z0-9_.-]{0,64})["']?[ \t]*(?::=|=>|:|=)[ \t]*(["'\x60])([^"'\x60\s]{16,256})\2`,
   'gi',
 );
 
 /** `NAME=value` lines in dotenv-style files, quotes optional. */
 const ENV_ASSIGNMENT = new RegExp(
-  String.raw`^[ \t]*(?:export[ \t]+)?([A-Za-z0-9_.-]*${KEYWORDS}[A-Za-z0-9_.-]*)[ \t]*=[ \t]*["']?([^"'\s#]{16,256})`,
+  String.raw`^[ \t]*(?:export[ \t]+)?([A-Za-z0-9_.-]{0,64}${KEYWORDS}[A-Za-z0-9_.-]{0,64})[ \t]*=[ \t]*["']?([^"'\s#]{16,256})`,
   'gim',
 );
 
