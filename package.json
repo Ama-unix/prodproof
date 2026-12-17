@@ -1,0 +1,49 @@
+{
+  "name": "prodproof",
+  "version": "0.1.0",
+  "description": "Deterministic production-readiness gate for agent-written and human code repositories. Evidence-based findings, a score and a pass/fail gate.",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "bin": {
+    "prodproof": "bin/prodproof.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "scripts/action.js",
+    "skills/",
+    "docs/",
+    "action.yml",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node scripts/run-tests.js",
+    "typecheck": "tsc --noEmit -p .",
+    "docs": "node scripts/gen-docs.js",
+    "self-check": "node bin/prodproof.js ."
+  },
+  "keywords": [
+    "production-readiness",
+    "ship-gate",
+    "ai-agents",
+    "mcp",
+    "agent-skills",
+    "github-actions",
+    "supply-chain",
+    "secrets",
+    "sarif",
+    "cli"
+  ],
+  "devDependencies": {
+    "typescript": "7.0.2"
+  }
+}
