@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Deterministic production-readiness gate for agent-written and human code repositories. Evidence-based findings, a score and a pass/fail gate.",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "bin": {
     "prodproof": "bin/prodproof.js"

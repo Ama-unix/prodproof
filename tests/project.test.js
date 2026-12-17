@@ -59,7 +59,8 @@ test('version is consistent across package.json, src/version.js and CHANGELOG', 
   const pkg = JSON.parse(read('package.json'));
   assert.equal(pkg.version, VERSION);
   assert.equal(pkg.private, true, 'stays private until the owner approves publishing');
-  assert.equal(pkg.license, 'UNLICENSED');
+  assert.equal(pkg.license, 'MIT');
+  assert.match(read('LICENSE'), /^MIT License/);
   assert.deepEqual(Object.keys(pkg.dependencies ?? {}), [], 'zero runtime dependencies');
   assert.deepEqual(Object.keys(pkg.devDependencies), ['typescript']);
   assert.match(pkg.devDependencies.typescript, /^\d+\.\d+\.\d+$/, 'dev dependency pinned exactly');
