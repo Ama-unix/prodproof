@@ -1,0 +1,53 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (node ${{ matrix.node }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [20, 22, 24]
+    steps:
+      # TODO(release): pin actions/checkout to the full 40-char commit SHA of the reviewed tag before the first public release.
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # TODO(release): pin actions/setup-node to the full 40-char commit SHA of the reviewed tag before the first public release.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
+  self-check:
+    name: prodproof on itself (composite action)
+    runs-on: ubuntu-latest
+    steps:
+      # TODO(release): pin actions/checkout to the full 40-char commit SHA of the reviewed tag before the first public release.
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run the local action
+        id: prodproof
+        uses: ./
+        with:
+          path: .
+          format: json
+          sarif-file: prodproof.sarif
+      - name: Show outputs
+        env:
+          SCORE: ${{ steps.prodproof.outputs.score }}
+          PASSED: ${{ steps.prodproof.outputs.passed }}
+          REPORT: ${{ steps.prodproof.outputs.report-path }}
+        run: echo "score=$SCORE passed=$PASSED report=$REPORT"

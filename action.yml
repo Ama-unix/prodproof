@@ -1,0 +1,59 @@
+name: prodproof
+description: Deterministic production-readiness gate. Evidence-based findings, a score and a pass/fail gate, with a Markdown job summary and optional SARIF.
+author: Amine Medjber
+branding:
+  icon: check-circle
+  color: green
+
+inputs:
+  path:
+    description: Repository directory to scan.
+    required: false
+    default: "."
+  fail-on:
+    description: Fail the gate on any active finding at or above this severity (critical, high, medium, low, info, none). Defaults to the config file value, else high.
+    required: false
+    default: ""
+  min-score:
+    description: Fail the gate when the score is below this value (0-100). Defaults to the config file value, else 70.
+    required: false
+    default: ""
+  format:
+    description: Format of the report written to report-path (md, json or sarif).
+    required: false
+    default: json
+  sarif-file:
+    description: If set, also write a SARIF 2.1.0 report to this path (for github/codeql-action/upload-sarif).
+    required: false
+    default: ""
+  config:
+    description: Path to a configuration file (default .prodproof.json in the scanned directory).
+    required: false
+    default: ""
+
+outputs:
+  report-path:
+    description: Absolute path of the report file.
+    value: ${{ steps.prodproof.outputs.report-path }}
+  score:
+    description: Score from 0 to 100.
+    value: ${{ steps.prodproof.outputs.score }}
+  passed:
+    description: "true when the gate passed, false otherwise."
+    value: ${{ steps.prodproof.outputs.passed }}
+
+runs:
+  using: composite
+  steps:
+    # No third-party actions: the runner's Node.js (>= 20) runs the bundled script.
+    # Inputs are passed as environment variables and never interpolated into the shell command.
+    - id: prodproof
+      shell: bash
+      env:
+        PRODPROOF_PATH: ${{ inputs.path }}
+        PRODPROOF_FAIL_ON: ${{ inputs.fail-on }}
+        PRODPROOF_MIN_SCORE: ${{ inputs.min-score }}
+        PRODPROOF_FORMAT: ${{ inputs.format }}
+        PRODPROOF_SARIF_FILE: ${{ inputs.sarif-file }}
+        PRODPROOF_CONFIG: ${{ inputs.config }}
+      run: node "$GITHUB_ACTION_PATH/scripts/action.js"

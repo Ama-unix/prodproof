@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "docs": {
+      "command": "npx",
+      "args": ["-y", "@example/mcp-docs@1.2.3"],
+      "env": { "API_TOKEN": "${API_TOKEN}" }
+    }
+  }
+}

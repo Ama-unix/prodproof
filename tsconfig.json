@@ -15,5 +15,6 @@
     "noFallthroughCasesInSwitch": true,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["src/**/*.js", "bin/**/*.js", "scripts/**/*.js", "types/**/*.d.ts"]
+  "include": ["src/**/*.js", "bin/**/*.js", "scripts/**/*.js", "types/**/*.d.ts"],
+  "exclude": ["scripts/make-bad-repo.js"]
 }

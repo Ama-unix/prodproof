@@ -1,0 +1,13 @@
+{
+  "name": "good-repo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@sentry/node": "10.0.0"
+  }
+}
