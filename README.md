@@ -10,7 +10,7 @@ prodproof scans a repository folder and produces an evidence-based report: every
 - an **agent skill** (`skills/prodproof/SKILL.md`) for Claude Code and other Agent Skills compatible tools,
 - a **GitHub composite Action** (`action.yml`).
 
-> Status: 0.1.0, unreleased. The package is not published to npm yet and the repository is private. License: MIT.
+> Status: 0.1.0, first release. Not published to npm yet: run it from a clone. License: MIT.
 
 ## The problem
 
@@ -34,7 +34,7 @@ It is not a malware scanner for skills, an MCP/OpenAPI tool-surface reviewer, or
 Until the package is published, run it from a clone:
 
 ```sh
-git clone <repository-url> prodproof
+git clone --branch v0.1.0 https://github.com/Ama-unix/prodproof.git
 node prodproof/bin/prodproof.js path/to/repo
 ```
 
@@ -46,7 +46,7 @@ npx prodproof@0.1.0 path/to/repo
 
 ### Agent skill
 
-Copy `skills/prodproof/` into your agent's skills directory, for example `.claude/skills/prodproof/` in a project or `~/.claude/skills/prodproof/` for all projects. The skill tells the agent to run prodproof before declaring work done, fix findings or waive them with a reason, and re-run, and forbids weakening the gate. Once the repository is public it can also be installed with the skills.sh CLI.
+Copy `skills/prodproof/` into your agent's skills directory, for example `.claude/skills/prodproof/` in a project or `~/.claude/skills/prodproof/` for all projects. The skill tells the agent to run prodproof before declaring work done, fix findings or waive them with a reason, and re-run, and forbids weakening the gate. It can also be installed with the skills CLI: `npx skills add Ama-unix/prodproof`.
 
 ### GitHub Action
 
@@ -62,7 +62,7 @@ jobs:
         with:
           persist-credentials: false
       - id: prodproof
-        uses: <owner>/prodproof@<full-commit-sha> # pin by SHA once released
+        uses: Ama-unix/prodproof@v0.1.0 # prefer the release commit SHA
         with:
           path: .
           fail-on: high

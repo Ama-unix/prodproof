@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/). Check IDs are stable: a check may change severity or detection in a minor release (noted here), but an ID is never reused for a different check.
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-18
 
 ### Added
 
